@@ -1,5 +1,4 @@
 export async function queryGemini(promptText) {
-  return; // to stop people from using it for now
 
   const url =
     "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-lite:generateContent";
