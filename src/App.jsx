@@ -22,7 +22,7 @@ function App() {
   const [dataRenderValue, dataRender] = useState(0)
 
   return (
-    <>
+    <div className="container">
       <Logos />
       <h1>TaskTree</h1>
       <div className="card">
@@ -38,9 +38,12 @@ function App() {
         Also, you can drag nodes around.<br/><br/>
 
         You can use the AI integration (at the bottom of the graph)<br/>
-        to change your big goals into actionable and incremental steps.
+        to change your big goals into actionable and incremental steps.<br/><br/>
+
+        [bug] Delete does work, but it teleports which looks weird.
+        
       </p>
-    </>
+    </div>
   );
 }
 
