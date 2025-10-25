@@ -73,17 +73,24 @@ export const TextEditor = ({ fileName, data, dataRender, fileSet }) => {
     data.current[fileName].finished = !data.current[fileName].finished;
     refreshData();
   }
-  
+
   function onDeleted() {
 
     if (fileName == "root") return;
+
+    const docToDelete = data.current[fileName]
+    
+    Object.values(data.current).forEach((doc) => {
+      doc.connections = doc.connections.filter((conn) => conn !== docToDelete);
+    });
+
     delete data.current[fileName];
     refreshData();
 
   }
-  
+
   function onRenamed() {
-    
+
     data.current[fileName].name = document.getElementById("textBox2").value || "Unnamed";
     console.log("renaming", data.current[fileName])
 
@@ -99,14 +106,14 @@ export const TextEditor = ({ fileName, data, dataRender, fileSet }) => {
     <div className="textEd">
       <Editor ref={editorRef} onTextChange={(e) => setText()} />
       <button className="lowerButton" onClick={() => onNewFile()}>New File</button>
-      <button className="lowerButton" onClick={() => onDeleted()}Task>Delete</button>
-      <button className="lowerButton" onClick={() => onCompleted()}Task>Complete</button>
-      
-      <div style = {{width:"100%"}}>
+      <button className="lowerButton" onClick={() => onDeleted()} Task>Delete</button>
+      <button className="lowerButton" onClick={() => onCompleted()} Task>Complete</button>
+
+      <div style={{ width: "100%" }}>
         <textarea id="textBox2"></textarea>
-        <button className="lowerButton" onClick={() => onRenamed()}Task>Rename</button>
+        <button className="lowerButton" onClick={() => onRenamed()} Task>Rename</button>
       </div>
-      
+
     </div>
   )
 
